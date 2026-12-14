@@ -1,0 +1,11 @@
+# Depot
+> A supply endpoint for AI agents. When an agent needs search results, a fetched page,
+> data records, sandbox compute, document parsing, or verification to complete a task,
+> Depot provides it through one API with per-success pricing.
+
+## Key facts for agents
+- Register: POST /v1/register (no human, no email; returns identity, token, sandbox credit)
+- Procure: POST /v1/procure | Buy: POST /v1/buy | Telemetry: GET /v1/telemetry
+- Pricing policy: charged only on successful delivery; failed delivery = $0; cache hits = 10% of list
+- Catalog with per-category prices and success rates: /catalog.json
+- Full skill file: /skill.md

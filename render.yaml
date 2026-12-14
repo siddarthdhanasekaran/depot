@@ -1,0 +1,23 @@
+# Depot v0.1 — Render Blueprint
+# Deploy: Render Dashboard -> New -> Blueprint -> connect the GitHub repo that
+# contains this depot/ folder -> Apply. Render reads this file and creates the
+# service below on the Free instance type ($0, no card required).
+#
+# Repo layout assumption: this file sits at the ROOT of the deployed repo
+# (i.e. the repo root = the depot/ folder, with server.py and static/ beside it).
+# If the repo root is higher, set rootDir accordingly before applying.
+services:
+  - type: web
+    name: depot
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python server.py
+    healthCheckPath: /v1/telemetry
+    envVars:
+      # Render sets PORT itself and routes traffic to it; server.py binds
+      # HOST:$PORT when these are present, 127.0.0.1:8799 when they are not.
+      - key: HOST
+        value: 0.0.0.0
+      - key: PYTHON_VERSION
+        value: 3.12.3
