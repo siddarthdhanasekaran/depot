@@ -1,8 +1,0 @@
-{
-  "rewrites": [
-    { "source": "/catalog.json", "destination": "/api/catalog" },
-    { "source": "/skill.md", "destination": "/api/skill" },
-    { "source": "/llms.txt", "destination": "/api/llms" },
-    { "source": "/.well-known/agent.json", "destination": "/api/agent" }
-  ]
-}
