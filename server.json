@@ -1,27 +1,17 @@
 {
-  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
-  "_meta": {
-    "io.depot/draft-status": {
-      "endpoint_status": "LIVE \u2014 verified callable Dec 15, 2026: register, procure, buy, cache buy, forced-failure $0, telemetry and MCP tools/list + depot_buy all verified against https://depot-sand.vercel.app.",
-      "namespace_note": "The name 'io.squishyai/depot' is a draft placeholder. The MCP registry requires proof of namespace ownership (DNS or GitHub authentication) at submission time; the final name must match an identity Siddarth controls and approves.",
-      "prepared": "2026-12-14",
-      "pricing_policy": "Pay per successful delivery; failed delivery charged $0; shared-cache hits billed at 10% of list price. Sandbox credit only in v0.1.",
-      "prototype_status": "Depot v0.1 is deployed on Vercel (Hobby, free) at https://depot-sand.vercel.app with mocked suppliers and sandbox credit. No real money moves. Search uses Serper for real only when SERPER_API_KEY is set in the Vercel environment (pending); otherwise the mock supplier serves search.",
-      "repository_note": "Repository is live and public: https://github.com/siddarthdhanasekaran/depot",
-      "status": "DRAFT \u2014 NOT SUBMITTED (registry submission not yet approved); endpoint itself is LIVE"
-    }
-  },
-  "description": "Supply endpoint for AI agents: search, fetch, data, compute, verify. Pay-per-success. PROTOTYPE.",
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.squishyai/depot",
+  "title": "Depot",
+  "description": "Supply endpoint for AI agents: search, fetch, data, compute, verify. Pay per successful delivery.",
+  "version": "0.1.0",
+  "repository": {
+    "source": "github",
+    "url": "https://github.com/siddarthdhanasekaran/depot"
+  },
   "remotes": [
     {
       "type": "streamable-http",
       "url": "https://depot-sand.vercel.app/v1/mcp"
     }
-  ],
-  "repository": {
-    "source": "github",
-    "url": "https://github.com/siddarthdhanasekaran/depot"
-  },
-  "version": "0.1.0"
+  ]
 }
