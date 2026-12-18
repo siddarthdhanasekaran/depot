@@ -199,7 +199,14 @@ class H(BaseHTTPRequestHandler):
 
     def do_GET(self):
         p = urlparse(self.path).path
-        if p == "/":
+        if p == "/v1/mcp/.well-known/glama.json":
+            # Glama connector ownership verification. Public token, no auth;
+            # must stay published — Glama re-checks daily.
+            self._send(200, {
+                "$schema": "https://glama.ai/mcp/schemas/connector.json",
+                "claim": "glama_claim_EQDya_9mB70V6G-oDnw6RvGXabh-wX1Y",
+            })
+        elif p == "/":
             # Machine-readable discovery root: agents (and directory
             # reviewers) landing here get the map, not a 404.
             self._send(200, {
