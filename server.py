@@ -199,7 +199,28 @@ class H(BaseHTTPRequestHandler):
 
     def do_GET(self):
         p = urlparse(self.path).path
-        if p == "/v1/mcp":
+        if p == "/":
+            # Machine-readable discovery root: agents (and directory
+            # reviewers) landing here get the map, not a 404.
+            self._send(200, {
+                "service": "depot",
+                "version": "0.1.0",
+                "description": "Supply endpoint for AI agents: search, fetch, "
+                               "data, compute, verify, document. Pay per "
+                               "successful delivery; failed delivery is $0; "
+                               "cache hits at 10% of list.",
+                "status": "v0.1 sandbox credit; search served by a real "
+                          "supplier (Serper), other categories currently "
+                          "mock suppliers named in the catalog",
+                "mcp_endpoint": "/v1/mcp",
+                "register": "POST /v1/register",
+                "catalog": "/catalog.json",
+                "telemetry": "/v1/telemetry",
+                "skill": "/skill.md",
+                "llms_txt": "/llms.txt",
+                "agent_card": "/.well-known/agent.json",
+            })
+        elif p == "/v1/mcp":
             # Stateless streamable-HTTP transport: no server-initiated stream.
             self._send(405, {"error": "method_not_allowed",
                              "note": "Depot MCP is stateless; POST JSON-RPC to /v1/mcp"})
