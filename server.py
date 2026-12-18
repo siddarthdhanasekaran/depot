@@ -226,6 +226,8 @@ class H(BaseHTTPRequestHandler):
                 "skill": "/skill.md",
                 "llms_txt": "/llms.txt",
                 "agent_card": "/.well-known/agent.json",
+                "glama_listing": "https://glama.ai/mcp/connectors/"
+                                 "app.vercel.depot-sand/depot",
             })
         elif p == "/v1/mcp":
             # Stateless streamable-HTTP transport: no server-initiated stream.
